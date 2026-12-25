@@ -1,0 +1,27 @@
+(()=>{
+const g=document.querySelector('.fg');if(!g)return;
+const tr=g.querySelector('.tr'),pt=[...g.querySelectorAll('.pt i')],fs=[...g.querySelectorAll('.t3 button')],N=pt.length,M=fs.length;
+const sm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+const at=e=>Math.round(e.scrollLeft/e.clientWidth);
+const go=(e,i,n,b)=>e.scrollTo({left:((i+n)%n)*e.clientWidth,behavior:b||sm()});
+const keys=(e,n)=>k=>{if(k.key==='ArrowRight'||k.key==='ArrowLeft'){k.preventDefault();go(e,at(e)+(k.key==='ArrowRight'?1:-1),n)}};
+g.querySelector('.a').onclick=()=>go(tr,at(tr)-1,N);
+g.querySelector('.p').onclick=()=>go(tr,at(tr)+1,N);
+tr.addEventListener('keydown',keys(tr,N));
+tr.addEventListener('scroll',()=>{const i=at(tr);pt.forEach((d,j)=>d.classList.toggle('on',i===j))},{passive:true});
+const d=document.createElement('dialog');d.id='fz';d.setAttribute('aria-label','Fotos ampliadas');
+d.innerHTML='<div class="z"></div><span class="c"></span><button type="button" class="x" aria-label="Fechar">✕</button><button type="button" class="a" aria-label="Foto anterior">‹</button><button type="button" class="p" aria-label="Próxima foto">›</button>';
+document.body.append(d);
+const z=d.querySelector('.z'),c=d.querySelector('.c');
+let k=0;const cnt=()=>{if(!d.open)return;k=at(z);c.textContent=(k+1)+' / '+M};
+const open=i=>{const en=document.documentElement.dataset.l==='en';
+z.innerHTML=fs.map(b=>{const m=b.firstElementChild,t=en&&b.dataset.en||m.alt;return '<figure><img src="'+m.getAttribute('src')+'" alt="'+t+'" loading="lazy" width="1080" height="900"><figcaption>'+t+'</figcaption></figure>'}).join('');
+d.showModal();document.documentElement.style.overflow='hidden';go(z,i,M,'instant');cnt()};
+fs.forEach((b,i)=>b.addEventListener('click',()=>open(i)));
+z.addEventListener('scroll',cnt,{passive:true});
+d.addEventListener('keydown',keys(z,M));
+d.querySelector('.a').onclick=()=>go(z,at(z)-1,M);
+d.querySelector('.p').onclick=()=>go(z,at(z)+1,M);
+d.querySelector('.x').onclick=()=>d.close();
+d.addEventListener('close',()=>{document.documentElement.style.overflow='';go(tr,Math.floor(k/3),N,'instant')});
+})();
