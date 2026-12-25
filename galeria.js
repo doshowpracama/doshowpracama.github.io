@@ -25,3 +25,16 @@ d.querySelector('.p').onclick=()=>go(z,at(z)+1,M);
 d.querySelector('.x').onclick=()=>d.close();
 d.addEventListener('close',()=>{document.documentElement.style.overflow='';go(tr,Math.floor(k/3),N,'instant')});
 })();
+(()=>{
+const H=document.documentElement,P=document.querySelector('.mp:not(.e)'),E=document.querySelector('.mp.e');if(!P)return;
+const pt0=P.innerHTML,T={en:['What is close to the apartment, with walking times','Map of what is close to the apartment, on foot'],es:['Lo que hay cerca del apartamento, con el tiempo a pie','Mapa de lo que hay cerca del apartamento, a pie'],fr:["Ce qu'il y a près de l'appartement, avec le temps à pied","Carte de ce qu'il y a près de l'appartement, à pied"]};
+const n=(navigator.language||'pt').slice(0,2).toLowerCase(),ok=l=>T[l]||l==='pt'?l:'en';
+let now='pt';
+const pick=()=>{if(H.dataset.l)return H.dataset.l==='pt'?'pt':(n==='es'||n==='fr'?n:'en');const h=H.lang.slice(0,2).toLowerCase();return ok(h==='pt'?n:h)};
+const run=()=>{const l=pick();if(l===now)return;now=l;if(l==='pt'){P.innerHTML=pt0;return}
+const f=['lista','mapa'].map(k=>'/perto-'+k+'-'+l+'.jpg');
+Promise.all(f.map(s=>new Promise((y,x)=>{const i=new Image;i.onload=y;i.onerror=x;i.src=s}))).then(()=>{if(now!==l)return;const b=E&&H.dataset.l!=='pt'?E:P;
+b.innerHTML=f.map((s,i)=>'<img src="'+s+'" alt="'+T[l][i]+'" width="1170" height="1277">').join('');
+if(b===E)E.style.cssText='max-width:1000px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))'}).catch(()=>{now='pt'})};
+new MutationObserver(run).observe(H,{attributes:true,attributeFilter:['lang','data-l']});run();
+})();
