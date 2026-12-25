@@ -44,18 +44,18 @@ new MutationObserver(run).observe(H,{attributes:true,attributeFilter:['lang','da
 const V=[
 ['c','Por dentro','3 quartos','','','DhMAbBTPoHS','/verde1.jpg'],
 ['s','Fábio Jr.','6 MAR','fabio-jr-farmasi-arena','2027-03-06','DhYfJ2TOzRX'],
-['s','Jão','13 MAR','jao-farmasi-arena','2027-03-13',''],
-['s','Lulu Santos','19 JUN','lulu-santos-farmasi-arena','2027-06-19',''],
-['s','Bruno & Marrone','30 OUT','bruno-e-marrone-farmasi-arena','2027-10-30',''],
-['s','Titãs','20 NOV','titas-farmasi-arena','2027-11-20',''],
-['f','SBC Summit Rio','2 a 4 MAR','sbc-summit-rio-2027','2027-03-04',''],
-['f','Super Rio Expofood','16 a 18 MAR','super-rio-expofood-2027','2027-03-18',''],
-['f','LAAD','13 a 16 ABR','laad-2027','2027-04-16',''],
-['f','IEM Rio','7 a 9 MAI','iem-rio-2027','2027-05-09',''],
-['f','Web Summit Rio','14 a 17 JUN','web-summit-rio-2027','2027-06-17',''],
-['f','Bienal do Livro','3 a 12 SET','bienal-do-livro-rio-2027','2027-09-12',''],
-['f','ABAV Expo','22 a 24 SET','abav-expo-2027','2027-09-24',''],
-['f','Feicon Rio','5 a 7 OUT','feicon-rio-2027','2027-10-07','']
+['s','Jão','13 MAR','jao-farmasi-arena','2027-03-13','DhY4ZSFOw4T'],
+['s','Lulu Santos','19 JUN','lulu-santos-farmasi-arena','2027-06-19','DhY5GsnOipe'],
+['s','Bruno & Marrone','30 OUT','bruno-e-marrone-farmasi-arena','2027-10-30','DhY5ZMVO91V'],
+['s','Titãs','20 NOV','titas-farmasi-arena','2027-11-20','DhY5cXVuMIk'],
+['f','SBC Summit Rio','2 a 4 MAR','sbc-summit-rio-2027','2027-03-04','DhY4UNvOke5'],
+['f','Super Rio Expofood','16 a 18 MAR','super-rio-expofood-2027','2027-03-18','DhY4f_jO8QY'],
+['f','LAAD','13 a 16 ABR','laad-2027','2027-04-16','DhY4nbauQNy'],
+['f','IEM Rio','7 a 9 MAI','iem-rio-2027','2027-05-09','DhY4u6_uPPA'],
+['f','Web Summit Rio','14 a 17 JUN','web-summit-rio-2027','2027-06-17','DhY41TeOFoU'],
+['f','Bienal do Livro','3 a 12 SET','bienal-do-livro-rio-2027','2027-09-12','DhY5LeFOq8B'],
+['f','ABAV Expo','22 a 24 SET','abav-expo-2027','2027-09-24','DhY5RP4O7FY'],
+['f','Feicon Rio','5 a 7 OUT','feicon-rio-2027','2027-10-07','DhY5Vi_O5BL']
 ].filter(v=>!v[4]||Date.now()<Date.parse(v[4]+'T23:59-03:00'));
 const p=location.pathname,home=p==='/'||p==='/index.html',hub=p==='/eventos/',L=home||hub?V:V.filter(v=>v[5]&&v[3]&&(p==='/'+v[3]+'/'||p==='/en/'+v[3]+'/'));if(!L.length)return;
 const H=document.documentElement,en=()=>/^en/.test(H.lang),t=(a,b)=>'<span class="vp">'+a+'</span><span class="ve">'+b+'</span>';
