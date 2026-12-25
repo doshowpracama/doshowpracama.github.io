@@ -1,0 +1,14 @@
+.fg{position:relative}
+.fg .tr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:20px}.fg .tr::-webkit-scrollbar{display:none}
+.fg .t3{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;gap:8px;grid-template-columns:1fr 1fr;align-content:start}
+.fg .t3 button{border:0;padding:0;border-radius:16px;overflow:hidden;background:#0a3a32;cursor:zoom-in}.fg .t3>:first-child{grid-column:1/-1}
+.fg .t3 img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}.fg .t3>:first-child img{aspect-ratio:16/10}
+.fg .t3 a{grid-column:1/-1;display:grid;place-items:center;border-radius:16px;background:#FF8DBB;color:#0B2420;font-weight:800;font-size:22px;text-decoration:none;min-height:120px}
+.fg .nv{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px}
+.fg .nv button,#fz button{width:48px;height:48px;border:0;border-radius:50%;background:#F4F6F3;color:#0B2420;font:700 24px/1 Arial,sans-serif;cursor:pointer;flex:none}
+.fg .pt{display:flex;gap:8px}.fg .pt i{width:9px;height:9px;border-radius:5px;background:#F4F6F3;opacity:.45;transition:width .2s}.fg .pt i.on{width:26px;background:#FF8DBB;opacity:1}
+#fz{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#051411;color:#fff;overflow:hidden}
+#fz .z{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#fz .z::-webkit-scrollbar{display:none}
+#fz figure{margin:0;flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:76px 0 84px}
+#fz img{max-width:100%;max-height:calc(100% - 40px);width:auto;height:auto;min-height:0;object-fit:contain}#fz figcaption{font-weight:700;font-size:18px;text-align:center}
+#fz button{position:absolute}#fz .x{top:16px;right:16px}#fz .a{left:16px;bottom:20px}#fz .p{right:16px;bottom:20px}#fz .c{position:absolute;top:28px;left:20px;font-weight:700}
