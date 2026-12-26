@@ -72,3 +72,17 @@ x.querySelectorAll('button').forEach(b=>b.onclick=()=>{const u='https://www.inst
 d.querySelector('button').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',c);
 })();
 (()=>{document.querySelectorAll('.pe').forEach(p=>{if(/^(Calendário aberto|Calendar open)/.test(p.textContent))p.innerHTML='<a href="https://www.airbnb.com.br/rooms/1842428223780617694#availability-calendar" style="color:inherit">📅 '+p.textContent+' ›</a><br>💚 '+(/^Cal.*open/.test(p.textContent)?'Book 6 months ahead or more and get a discount':'Reservando 6 meses antes ou mais, tem desconto')});document.querySelectorAll('a.btn').forEach(a=>{if(/^(Ver datas disponíveis|See available dates)$/.test(a.textContent))a.href+='#availability-calendar'})})();
+
+/* Reservas: Airbnb em destaque; Booking e Vrbo no destaque Reservar e no fim da pagina */
+(()=>{
+const f=document.querySelector('a.fixo');if(!f)return;
+const H=document.documentElement,q=new URL(f.href).searchParams,i=q.get('check_in'),o=q.get('check_out'),en=()=>/^en/.test(H.lang);
+const u=()=>['https://www.booking.com/hotel/br/3br-barra-olimpica-riocentro-parque-olimpico.'+(en()?'en-gb':'pt-br')+'.html'+(i?'?checkin='+i+'&checkout='+o:''),'https://www.vrbo.com/'+(en()?'en-gb/p':'pt-br/imovel/p')+'20354979'+(i?'?chkin='+i+'&chkout='+o:'')];
+const s=document.createElement('style');s.textContent='footer a{color:inherit}.rx{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}.rx span{flex-basis:100%;font-weight:700;font-size:17px}.rx a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;box-sizing:border-box;border:2px solid currentColor;border-radius:14px;color:inherit;font-weight:800;font-size:18px;text-decoration:none}.rx.m{justify-content:center}#sv .rx{display:none}#sv.rs .rx{display:flex;flex-wrap:nowrap;position:absolute;z-index:3;left:20px;right:20px;bottom:22px;margin:0}#sv.rs .rx span{display:none}#sv.rs .rx a{flex:1;background:#0E4B41;border-color:#FF8DBB;color:#fff}#sv.rs .btn{bottom:84px}#sv.rs .r{padding-bottom:164px}#sv.rs .z{bottom:160px}#sv.rs .bs{visibility:hidden}@media (max-width:700px){.ctas .btn,.bx{display:none!important}}';
+document.head.append(s);
+const all=[],mk=()=>{const n=document.createElement('div');n.className='rx';n.innerHTML='<span></span><a target="_blank" rel="noopener">Booking</a><a target="_blank" rel="noopener">Vrbo</a>';all.push(n);return n};
+const b=[...document.querySelectorAll('main a.btn,section a.btn')].filter(a=>!a.closest('.ctas,#sv')).pop();if(b){b.classList.add('bx');const n=mk();n.classList.toggle('m',getComputedStyle(b.parentElement).textAlign==='center');b.after(n)}
+const d=document.getElementById('sv');if(d){d.querySelector('.btn').after(mk());document.querySelectorAll('[data-st]').forEach(x=>x.addEventListener('click',()=>{const r=x.dataset.st==='res';d.classList.toggle('rs',r);if(r)d.getAnimations({subtree:true}).forEach(a=>a.cancel())}))}
+const r=()=>{const h=u(),e=en();all.forEach(n=>{n.firstChild.textContent=e?'Also available on:':'Também estamos em:';n.querySelectorAll('a').forEach((a,j)=>{a.href=h[j];a.setAttribute('aria-label',(e?'Book on ':'Reserve no ')+a.textContent)})})};
+r();new MutationObserver(r).observe(H,{attributes:true,attributeFilter:['lang']});
+})();
