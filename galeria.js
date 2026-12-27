@@ -1,3 +1,6 @@
+/* Primeira foto diferente em cada guia */
+(()=>{const f={'eventos':'sala4','perto-do-riocentro':'sala2','perto-da-farmasi-arena':'azul1','perto-do-parque-olimpico':'verde1','perto-do-rock-in-rio':'sala3','expositores-e-equipes':'trab1','estadia-longa':'coz1'}[location.pathname.split('/')[1]];if(!f)return;
+const b=[...document.querySelectorAll('.fg .t3 button')],y=b.find(x=>x.firstElementChild.getAttribute('src')==='/'+f+'.jpg'),z=b[0];if(!y||y===z)return;const i=y.firstElementChild,j=z.firstElementChild;j.replaceWith(document.createComment(''));i.replaceWith(j);z.append(i);i.removeAttribute('loading');const e=z.dataset.en;z.dataset.en=y.dataset.en;y.dataset.en=e})();
 (()=>{
 const g=document.querySelector('.fg');if(!g)return;
 const tr=g.querySelector('.tr'),pt=[...g.querySelectorAll('.pt i')],fs=[...g.querySelectorAll('.t3 button')],N=pt.length,M=fs.length;
@@ -102,3 +105,8 @@ document.head.append(s);a.id='vt';document.querySelector('header').before(a);
 const r=()=>{const e=/^en/.test(H.lang);a.href=e?'/en/':'/';a.textContent=e?'‹ Home page':'‹ Página inicial'};
 r();new MutationObserver(r).observe(H,{attributes:true,attributeFilter:['lang']});
 })();
+
+/* Guias do rodape como botoes */
+(()=>{const f=document.querySelector('footer');if(!f)return;const L=[...f.querySelectorAll('a')].filter(a=>/^\/[a-z]|^\/$/.test(a.getAttribute('href'))&&a.closest('p'));if(L.length<3)return;
+const p=L[0].closest('p'),s=document.createElement('style');s.textContent='.gl{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.gl a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;box-sizing:border-box;border:2px solid currentColor;border-radius:14px;font-weight:800;font-size:17px;text-decoration:none!important;color:inherit}';document.head.append(s);
+const d=document.createElement('nav');d.className='gl';d.setAttribute('aria-label','Guias');L.filter(a=>a.closest('p')===p).forEach(a=>d.append(a));p.replaceWith(d)})();
