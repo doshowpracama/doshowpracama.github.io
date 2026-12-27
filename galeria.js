@@ -50,6 +50,7 @@ const V=[
 ['s','Lulu Santos','19 JUN','lulu-santos-farmasi-arena','2027-06-19','DhY5GsnOipe'],
 ['s','Bruno & Marrone','30 OUT','bruno-e-marrone-farmasi-arena','2027-10-30','DhY5ZMVO91V'],
 ['s','Titãs','20 NOV','titas-farmasi-arena','2027-11-20','DhY5cXVuMIk'],
+['s','Chitãozinho & Xororó','4 DEZ','chitaozinho-xororo-jorge-mateus-riocentro','2027-12-04',''],
 ['f','SBC Summit Rio','2 a 4 MAR','sbc-summit-rio-2027','2027-03-04','DhY4UNvOke5'],
 ['f','Super Rio Expofood','16 a 18 MAR','super-rio-expofood-2027','2027-03-18','DhY4f_jO8QY'],
 ['f','LAAD','13 a 16 ABR','laad-2027','2027-04-16','DhY4nbauQNy'],
