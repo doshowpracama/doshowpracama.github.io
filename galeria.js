@@ -62,7 +62,7 @@ const V=[
 ['f','Bienal do Livro','3 a 12 SET','bienal-do-livro-rio-2027','2027-09-12','DhY5LeFOq8B'],
 ['f','ABAV Expo','22 a 24 SET','abav-expo-2027','2027-09-24','DhY5RP4O7FY'],
 ['f','Feicon Rio','5 a 7 OUT','feicon-rio-2027','2027-10-07','DhY5Vi_O5BL'],
-['w','Estúdios Globo','8 min de carro','expositores-e-equipes','','DhaW38ROYE9'],
+['w','Estúdios Globo','8 min de carro','expositores-e-equipes','','DhpIrGgKqSF'],
 ['w','Record','18 min de carro','expositores-e-equipes','','DhaXtLKOjpA']
 ].filter(v=>!v[4]||Date.now()<Date.parse(v[4]+'T23:59-03:00'));
 const p=location.pathname,home=p==='/'||p==='/index.html'||p==='/en/',hub=p==='/eventos/',L=home||hub?V:V.filter(v=>v[5]&&v[3]&&(p==='/'+v[3]+'/'||p==='/en/'+v[3]+'/'));if(!L.length)return;
